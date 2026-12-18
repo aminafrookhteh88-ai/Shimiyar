@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>شیمی‌یار | دنیای شیمی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home');return false"><span class="brand-mark">⚛</span><span>شیمی‌یار<small>SHIMIYAR</small></span></a>
+  <div class="top-actions"><button class="icon-btn" onclick="showPage('home')" title="خانه">⌂</button><button class="icon-btn" onclick="toggleTheme()" title="تغییر تم">◐</button></div>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="hero"><div><p class="eyebrow">CHEMISTRY • MADE SIMPLE</p><h1>دنیای شیمی،<br><em>فقط با یک لمس!</em></h1><p class="hero-sub">یاد بگیر، آزمایش کن، محاسبه کن و خودت رو به چالش بکش.</p></div><div class="hero-atom" aria-hidden="true"><div class="nucleus">Sh</div><i></i><b></b><span></span></div></div>
+  <div class="section-head"><div><h2>همه ابزارهای شیمی‌یار</h2><p>برای شروع یکی از بخش‌ها رو انتخاب کن.</p></div><span class="live-dot">۱۲ بخش</span></div>
+  <div class="tiles">
+    <button class="tile tile-feature" onclick="showPage('periodic')"><span class="tile-icon">⚛️</span><strong>جدول تناوبی</strong><small>تمام ۱۱۸ عنصر و اطلاعات آن‌ها</small></button>
+    <button class="tile" onclick="showPage('atom')"><span class="tile-icon">🧪</span><strong>آزمایشگاه اتم سه‌بعدی</strong><small>ساخت اتم و مشاهده مدل چرخان</small></button>
+    <button class="tile" onclick="showPage('mole')"><span class="tile-icon">🧮</span><strong>محاسبه‌گر مول</strong><small>مول، جرم و تعداد ذرات</small></button>
+    <button class="tile" onclick="showPage('balance')"><span class="tile-icon">⚗️</span><strong>موازنه واکنش</strong><small>تمرین و موازنه معادله‌ها</small></button>
+    <button class="tile" onclick="showPage('compounds')"><span class="tile-icon">🧬</span><strong>بانک ترکیبات</strong><small>فرمول و نام مواد معروف</small></button>
+    <button class="tile" onclick="showPage('organic')"><span class="tile-icon">🧫</span><strong>شیمی آلی</strong><small>آلکان، آلکن، آلکین و نام‌گذاری</small></button>
+    <button class="tile" onclick="showPage('learn')"><span class="tile-icon">📚</span><strong>آموزش شیمی</strong><small>درس‌های کوتاه با مثال</small></button>
+    <button class="tile" onclick="showPage('quiz')"><span class="tile-icon">🎯</span><strong>آزمون‌های شیمی</strong><small>سؤال‌های تصادفی و امتیاز</small></button>
+    <button class="tile" onclick="showPage('cards')"><span class="tile-icon">🃏</span><strong>فلش‌کارت</strong><small>مرور سریع مفاهیم</small></button>
+    <button class="tile" onclick="showPage('dictionary')"><span class="tile-icon">📖</span><strong>فرهنگ لغت</strong><small>اصطلاحات شیمی به زبان ساده</small></button>
+    <button class="tile" onclick="showPage('challenge')"><span class="tile-icon">🔥</span><strong>چالش روزانه</strong><small>یک سؤال برای هر روز</small></button>
+    <button class="tile" onclick="showPage('progress')"><span class="tile-icon">🏆</span><strong>پیشرفت من</strong><small>سوابق و بهترین نمره‌ها</small></button>
+  </div>
+  <div class="tip"><span>💡</span><div><strong>پیشنهاد شیمی‌یار</strong><p>از جدول تناوبی شروع کن و بعد با آزمایشگاه اتم، ساختار اتم‌ها رو بهتر بشناس.</p></div></div>
+</section>
+
+<section id="periodic" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">ELEMENT EXPLORER</p><h1>جدول تناوبی</h1><p>روی هر عنصر بزن تا اطلاعاتش رو ببینی.</p></div></div>
+  <div class="toolbar"><input id="elementSearch" placeholder="جست‌وجوی نام، نماد یا عدد اتمی..." oninput="renderPeriodic()"><select id="elementFilter" onchange="renderPeriodic()"><option value="all">همه دسته‌ها</option><option value="nonmetal">نافلز</option><option value="metal">فلز</option><option value="metalloid">شبه‌فلز</option><option value="noble">گاز نجیب</option><option value="halogen">هالوژن</option></select></div>
+  <div id="periodicGrid" class="periodic-grid"></div><div id="elementDetail" class="detail-panel"><p>یک عنصر رو انتخاب کن.</p></div>
+</section>
+
+<section id="atom" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">VIRTUAL ATOM LAB</p><h1>آزمایشگاه اتم سه‌بعدی</h1><p>ذرات اتم رو تغییر بده و مدل رو تماشا کن.</p></div></div>
+  <div class="atom-layout">
+    <div class="atom-stage"><div class="atom3d" id="atom3d"><div class="orbit orbit-a"><i></i></div><div class="orbit orbit-b"><i></i></div><div class="orbit orbit-c"><i></i></div><div class="core" id="atomCore">H</div></div><div class="atom-caption">مدل شماتیک سه‌بعدی و متحرک اتم</div></div>
+    <div class="panel controls"><label>پروتون <b id="pVal">1</b><input id="protons" type="range" min="1" max="20" value="1" oninput="updateAtom()"></label><label>نوترون <b id="nVal">0</b><input id="neutrons" type="range" min="0" max="30" value="0" oninput="updateAtom()"></label><label>الکترون <b id="eVal">1</b><input id="electrons" type="range" min="0" max="20" value="1" oninput="updateAtom()"></label><div class="atom-stats" id="atomStats"></div><button class="primary" onclick="resetAtom()">بازنشانی اتم</button></div>
+  </div>
+  <p class="notice">نکته: این مدل برای آموزش و تجسم ساده است؛ اندازه‌ها و مسیرهای الکترون‌ها واقعی نیستند.</p>
+</section>
+
+<section id="mole" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">MOLE CALCULATOR</p><h1>محاسبه‌گر مول</h1><p>یکی از روش‌ها رو انتخاب کن.</p></div></div>
+  <div class="panel calculator"><div class="tabs"><button class="tab active" onclick="setCalc('mass',this)">جرم ← مول</button><button class="tab" onclick="setCalc('particles',this)">ذرات ← مول</button><button class="tab" onclick="setCalc('molar',this)">مول ← جرم</button></div>
+  <div id="calcFields"><label>جرم ماده (گرم)<input id="calcA" type="number" min="0" placeholder="مثلاً 36"></label><label>جرم مولی (g/mol)<input id="calcB" type="number" min="0" placeholder="مثلاً 18"></label></div><button class="primary" onclick="calculateMole()">محاسبه کن</button><div id="calcResult" class="result-box">نتیجه اینجا نمایش داده می‌شه.</div><p class="formula">عدد آووگادرو: 6.022 × 10²³ ذره در هر مول</p></div>
+</section>
+
+<section id="balance" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">REACTION BALANCER</p><h1>موازنه واکنش‌ها</h1><p>معادله رو با فرمول درست وارد کن.</p></div></div>
+  <div class="panel"><label>معادله شیمیایی<input id="equation" placeholder="مثلاً H2 + O2 -> H2O"></label><button class="primary" onclick="balanceEquation()">موازنه کن</button><div id="balanceResult" class="result-box">نمونه: Fe + O2 -&gt; Fe2O3</div><div class="notice">موازنه‌گر برای معادله‌های ساده طراحی شده و ممکنه همه واکنش‌های پیچیده رو حل نکنه.</div></div>
+</section>
+
+<section id="compounds" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">COMPOUND LIBRARY</p><h1>بانک ترکیبات</h1><p>ترکیبات معروف رو جست‌وجو کن.</p></div></div>
+  <input id="compoundSearch" class="search-wide" placeholder="نام یا فرمول ترکیب..." oninput="renderCompounds()"><div id="compoundList" class="list-grid"></div>
+</section>
+
+<section id="organic" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">ORGANIC CHEMISTRY</p><h1>شیمی آلی</h1><p>آشنایی با خانواده‌های مهم هیدروکربن‌ها.</p></div></div>
+  <div class="cards-grid">
+    <article class="panel"><h3>آلکان‌ها</h3><div class="big-formula">CₙH₂ₙ₊₂</div><p>هیدروکربن‌های سیرشده با پیوند یگانه؛ مثل متان CH₄ و اتان C₂H₆.</p></article>
+    <article class="panel"><h3>آلکن‌ها</h3><div class="big-formula">CₙH₂ₙ</div><p>حداقل یک پیوند دوگانه کربن-کربن دارند؛ مثل اتن C₂H₄.</p></article>
+    <article class="panel"><h3>آلکین‌ها</h3><div class="big-formula">CₙH₂ₙ₋₂</div><p>حداقل یک پیوند سه‌گانه کربن-کربن دارند؛ مثل اتین C₂H₂.</p></article>
+    <article class="panel"><h3>گروه‌های عاملی</h3><div class="big-formula">–OH · –COOH</div><p>گروه‌هایی از اتم‌ها که در ویژگی و واکنش‌پذیری ترکیبات آلی نقش دارند.</p></article>
+  </div>
+  <div class="panel"><h3>تمرین نام‌گذاری ساده</h3><p>تعداد کربن‌ها در زنجیر اصلی:</p><div class="chips"><span>۱: مت</span><span>۲: ات</span><span>۳: پروپ</span><span>۴: بوت</span><span>۵: پنت</span><span>۶: هگز</span></div><p>پسوند آلکان «ـان»، آلکن «ـن» و آلکین «ـین» است.</p></div>
+</section>
+
+<section id="learn" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">LEARN CHEMISTRY</p><h1>آموزش شیمی</h1><p>درس‌های کوتاه و ساده.</p></div></div><div id="lessonList" class="lesson-list"></div>
+</section>
+
+<section id="quiz" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">CHEMISTRY QUIZ</p><h1>آزمون شیمی</h1><p>موضوع و تعداد سؤال‌ها رو انتخاب کن.</p></div></div>
+  <div class="panel quiz-setup" id="quizSetup"><label>موضوع<select id="quizCategory"><option value="all">همه موضوع‌ها</option><option value="periodic">جدول تناوبی</option><option value="atom">ساختار اتم</option><option value="mole">مول</option><option value="bond">پیوندها</option><option value="organic">شیمی آلی</option></select></label><label>تعداد سؤال<select id="quizCount"><option>10</option><option>20</option><option>50</option><option>100</option></select></label><label class="check-label"><input type="checkbox" id="quizTimer"> تایمر ۳۰ ثانیه‌ای برای هر سؤال</label><button class="primary" onclick="startQuiz()">شروع آزمون</button></div>
+  <div id="quizArea" class="panel hidden"></div>
+</section>
+
+<section id="cards" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">FLASH CARDS</p><h1>فلش‌کارت‌ها</h1><p>برای دیدن پاسخ، روی کارت بزن.</p></div></div>
+  <div class="flash-wrap"><button class="flashcard" id="flashcard" onclick="flipCard()"><span id="flashLabel">سؤال</span><strong id="flashText">مول چیست؟</strong><small>برای دیدن پاسخ لمس کن</small></button><div class="flash-controls"><button class="secondary" onclick="prevCard()">قبلی</button><span id="flashCount">۱ / ۱۰</span><button class="primary" onclick="nextCard()">بعدی</button></div></div>
+</section>
+
+<section id="dictionary" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">CHEMISTRY DICTIONARY</p><h1>فرهنگ لغت شیمی</h1><p>اصطلاحات مهم با تعریف ساده.</p></div></div><input id="dictSearch" class="search-wide" placeholder="اصطلاح رو جست‌وجو کن..." oninput="renderDictionary()"><div id="dictionaryList" class="list-grid"></div>
+</section>
+
+<section id="challenge" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">DAILY CHALLENGE</p><h1>چالش روزانه</h1><p>هر روز یک سؤال برای فکر کردن.</p></div></div><div class="panel daily-panel"><div class="daily-icon">🔥</div><p class="eyebrow">سؤال امروز</p><h2 id="dailyQuestion"></h2><div id="dailyAnswers" class="answer-list"></div><div id="dailyFeedback" class="result-box">پاسخت رو انتخاب کن.</div></div></section>
+
+<section id="progress" class="page">
+  <div class="page-title"><button class="back" onclick="showPage('home')">← خانه</button><div><p class="eyebrow">YOUR PROGRESS</p><h1>پیشرفت من</h1><p>گزارش عملکرد آزمون‌ها روی همین دستگاه.</p></div></div><div class="stats-grid"><div class="stat panel"><small>تعداد آزمون</small><strong id="statTests">۰</strong></div><div class="stat panel"><small>بهترین نمره</small><strong id="statBest">۰٪</strong></div><div class="stat panel"><small>میانگین نمره</small><strong id="statAvg">۰٪</strong></div></div><div class="panel"><h3>تاریخچه آزمون‌ها</h3><div id="historyList">هنوز آزمونی ثبت نشده.</div><button class="secondary danger-btn" onclick="clearProgress()">پاک‌کردن سوابق</button></div><p class="notice">سوابق فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود و بین دستگاه‌ها همگام‌سازی نمی‌شود.</p>
+</section>
+</main>
+<footer><span>SHIMIYAR</span><p>یادگیری شیمی، ساده‌تر از همیشه.</p><small>نسخه آموزشی • طراحی شده برای یادگیری</small></footer>
+<script src="elements.js"></script><script src="app.js"></script>
+</body></html>
